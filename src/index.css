@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-retro: "VT323", monospace;
+  --font-pixel: "Press Start 2P", system-ui;
+  
+  --color-bg: #000000;
+  --color-glitch-cyan: #00ffff;
+  --color-glitch-magenta: #ff00ff;
+  --color-glitch-white: #ffffff;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-glitch-white font-retro overflow-hidden;
+    background-image: 
+      linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+      linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+  }
+}
+
+@layer utilities {
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+  }
+
+  .glitch-text::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--color-glitch-cyan);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+  }
+
+  .glitch-text::after {
+    left: -2px;
+    text-shadow: -2px 0 var(--color-glitch-magenta);
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+  }
+
+  @keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    5% { clip: rect(70px, 9999px, 71px, 0); }
+    10% { clip: rect(29px, 9999px, 83px, 0); }
+    15% { clip: rect(16px, 9999px, 91px, 0); }
+    20% { clip: rect(2px, 9999px, 23px, 0); }
+    25% { clip: rect(45px, 9999px, 6px, 0); }
+    30% { clip: rect(37px, 9999px, 40px, 0); }
+    35% { clip: rect(99px, 9999px, 39px, 0); }
+    40% { clip: rect(83px, 9999px, 42px, 0); }
+    45% { clip: rect(91px, 9999px, 70px, 0); }
+    50% { clip: rect(10px, 9999px, 5px, 0); }
+    55% { clip: rect(52px, 9999px, 49px, 0); }
+    60% { clip: rect(73px, 9999px, 86px, 0); }
+    65% { clip: rect(44px, 9999px, 32px, 0); }
+    70% { clip: rect(72px, 9999px, 69px, 0); }
+    75% { clip: rect(10px, 9999px, 83px, 0); }
+    80% { clip: rect(20px, 9999px, 30px, 0); }
+    85% { clip: rect(42px, 9999px, 54px, 0); }
+    90% { clip: rect(77px, 9999px, 11px, 0); }
+    95% { clip: rect(66px, 9999px, 55px, 0); }
+    100% { clip: rect(13px, 9999px, 85px, 0); }
+  }
+
+  @keyframes glitch-anim2 {
+    0% { clip: rect(65px, 9999px, 100px, 0); }
+    5% { clip: rect(52px, 9999px, 54px, 0); }
+    10% { clip: rect(79px, 9999px, 85px, 0); }
+    15% { clip: rect(13px, 9999px, 11px, 0); }
+    20% { clip: rect(62px, 9999px, 86px, 0); }
+    25% { clip: rect(2px, 9999px, 25px, 0); }
+    30% { clip: rect(11px, 9999px, 85px, 0); }
+    35% { clip: rect(91px, 9999px, 14px, 0); }
+    40% { clip: rect(79px, 9999px, 94px, 0); }
+    45% { clip: rect(43px, 9999px, 3px, 0); }
+    50% { clip: rect(27px, 9999px, 19px, 0); }
+    55% { clip: rect(34px, 9999px, 12px, 0); }
+    60% { clip: rect(48px, 9999px, 88px, 0); }
+    65% { clip: rect(19px, 9999px, 56px, 0); }
+    70% { clip: rect(82px, 9999px, 64px, 0); }
+    75% { clip: rect(93px, 9999px, 72px, 0); }
+    80% { clip: rect(12px, 9999px, 18px, 0); }
+    85% { clip: rect(13px, 9999px, 82px, 0); }
+    90% { clip: rect(49px, 9999px, 96px, 0); }
+    95% { clip: rect(7px, 9999px, 81px, 0); }
+    100% { clip: rect(25px, 9999px, 3px, 0); }
+  }
+
+  .scanline {
+    width: 100%;
+    height: 100px;
+    z-index: 9999;
+    background: linear-gradient(0deg, rgba(0, 0, 0, 0) 0%, rgba(255, 255, 255, 0.2) 50%, rgba(0, 0, 0, 0) 100%);
+    opacity: 0.1;
+    position: absolute;
+    bottom: 100%;
+    animation: scanline 10s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% { bottom: 100%; }
+    80% { bottom: 100%; }
+    100% { bottom: -100%; }
+  }
+}
